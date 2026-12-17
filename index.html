@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lily — ASCII Tulip Bouquet</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #050505;
+      color: #d0d0d0;
+      font-family: "Consolas", "JetBrains Mono", "Courier New", monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 2rem 1rem 3rem;
+      gap: 2rem;
+    }
+
+    h1 {
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      color: #f7b0c0;
+      letter-spacing: .05em;
+    }
+
+    .sub {
+      color: #888;
+      font-size: .85rem;
+      margin-top: .3rem;
+      text-align: center;
+    }
+
+    .preview {
+      width: min(380px, 90vw);
+      border-radius: 10px;
+      box-shadow: 0 0 40px #f06080aa;
+      image-rendering: pixelated;
+    }
+
+    .preview-placeholder {
+      width: min(380px, 90vw);
+      aspect-ratio: 9/16;
+      border-radius: 10px;
+      border: 1px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #444;
+      font-size: .8rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      justify-content: center;
+    }
+
+    .badge {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 6px;
+      padding: .3rem .75rem;
+      font-size: .78rem;
+      color: #aaa;
+    }
+
+    .badge span { color: #f7b0c0; }
+
+    .block {
+      background: #0e0e0e;
+      border: 1px solid #222;
+      border-radius: 8px;
+      padding: 1.2rem 1.5rem;
+      width: min(560px, 94vw);
+    }
+
+    .block h2 {
+      font-size: .9rem;
+      color: #f7b0c0;
+      margin-bottom: .8rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    code {
+      display: block;
+      background: #050505;
+      border-radius: 5px;
+      padding: .6rem .9rem;
+      font-size: .82rem;
+      color: #c8e6c9;
+      white-space: pre;
+      overflow-x: auto;
+      margin-bottom: .5rem;
+    }
+
+    code:last-child { margin-bottom: 0; }
+
+    .comment { color: #555; }
+
+    a { color: #f7b0c0; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    footer {
+      color: #444;
+      font-size: .75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div style="text-align:center">
+    <h1>🌷 lily</h1>
+    <p class="sub">ASCII tulip bouquet · real-time Python renderer</p>
+  </div>
+
+  <!-- preview image is committed by the GitHub Actions workflow -->
+  <img
+    src="preview.png"
+    alt="ASCII tulip bouquet preview"
+    class="preview"
+    onerror="this.replaceWith(Object.assign(document.createElement('div'),
+      {className:'preview-placeholder', textContent:'preview renders on first push'}))"
+  >
+
+  <div class="badges">
+    <div class="badge">Python <span>3.11+</span></div>
+    <div class="badge">pygame <span>+ numpy</span></div>
+    <div class="badge">30 <span>fps</span></div>
+    <div class="badge">1080 × 1920</div>
+    <div class="badge">ASCII <span>art</span></div>
+  </div>
+
+  <div class="block">
+    <h2>Quick start</h2>
+    <code>pip install pygame numpy
+python tulips.py</code>
+  </div>
+
+  <div class="block">
+    <h2>Share live over the internet</h2>
+    <code>pip install pyngrok
+python tulips.py --web --ngrok
+<span class="comment"># prints a public https://…ngrok-free.app link</span></code>
+  </div>
+
+  <div class="block">
+    <h2>Export to MP4</h2>
+    <code>pip install "imageio[ffmpeg]"
+python tulips.py --export social</code>
+  </div>
+
+  <div class="block">
+    <h2>Links</h2>
+    <p style="font-size:.85rem; line-height:1.8">
+      <a href="https://github.com/LSjacay/lily">GitHub repo</a><br>
+      <a href="https://github.com/LSjacay/lily/releases">Releases &amp; artifacts</a><br>
+      <a href="https://github.com/LSjacay/lily/actions">Actions (video export)</a>
+    </p>
+  </div>
+
+  <footer>by <a href="https://github.com/LSjacay">LSjacay</a> · diamondart.dev</footer>
+
+</body>
+</html>

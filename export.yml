@@ -1,0 +1,75 @@
+name: Export video & preview
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "tulips.py"
+      - ".github/workflows/export.yml"
+  workflow_dispatch:        # lets you trigger it manually from GitHub UI
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # needed to push the preview image back
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev \
+            ffmpeg xvfb fonts-dejavu-core
+          pip install pygame numpy "imageio[ffmpeg]"
+
+      - name: Export social MP4
+        run: xvfb-run -a python tulips.py --export social
+        # The video lands in ../../video/tulips.mp4 relative to the script.
+        # Adjust VIDEO_FOLDER in tulips.py if you want it inside the repo.
+
+      - name: Capture preview frame (frame 90 ≈ 3 s in)
+        run: |
+          mkdir -p docs
+          xvfb-run -a python - <<'EOF'
+          import pygame, sys, pathlib
+          sys.argv = ["tulips.py"]
+          pygame.init()
+          pygame.display.set_mode((1, 1), pygame.HIDDEN)
+
+          # import after pygame is ready
+          import importlib, types
+          spec = importlib.util.spec_from_file_location("tulips", "tulips.py")
+          mod  = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(mod)
+
+          painter = mod.Painter(540, 960)   # half-res for a lightweight PNG
+          for i in range(91):
+              canvas = painter.draw(i / mod.FPS)
+
+          pathlib.Path("docs").mkdir(exist_ok=True)
+          pygame.image.save(canvas, "docs/preview.png")
+          pygame.quit()
+          EOF
+
+      - name: Upload MP4 as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tulips-social
+          path: "../../video/tulips.mp4"
+          if-no-files-found: warn
+
+      - name: Commit preview image to repo
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/preview.png
+          git diff --cached --quiet || git commit -m "chore: update preview [skip ci]"
+          git push
